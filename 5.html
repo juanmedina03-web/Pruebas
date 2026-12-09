@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!-- Declara HTML5 estándar para que el navegador renderice sin modo de compatibilidad -->
+<html lang="es">
+<!-- Indica el idioma principal del sitio para accesibilidad y motores de búsqueda -->
+<head>
+  <!-- Codificación UTF-8 y escalado responsive en pantallas móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Título del Proyecto | Nombre de Marca</title>
+  <meta name="description" content="Descripción breve y clara del propósito de la landing page.">
+  <!-- Carga tipografía desde Google Fonts (permitido en las pruebas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Enlaza la hoja de estilos externa separada -->
+  <link rel="stylesheet" href="css/5.css">
+</head>
+<body>
+  <!-- <header> es el landmark de cabecera; id="inicio" permite volver arriba -->
+  <header class="site-header" id="inicio">
+    <div class="container header-bar">
+      <!-- Enlace principal de marca/logo -->
+      <a href="#inicio" class="brand-link">
+        <!-- aria-hidden="true" oculta íconos decorativos a lectores de pantalla -->
+        <span class="brand-badge" aria-hidden="true">★</span>
+        <span>NombreMarca</span>
+      </a>
+
+      <!-- <nav> define la navegación principal; aria-label explica su función -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#seccion-1" class="nav-link">Sección 1</a></li>
+          <li><a href="#seccion-2" class="nav-link">Sección 2</a></li>
+          <li><a href="#seccion-3" class="nav-link">Sección 3</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botón/enlace de acción principal en cabecera -->
+      <a href="#contacto" class="btn btn-primary btn-sm">Acción principal</a>
+    </div>
+  </header>
+
+  <!-- <main> envuelve el contenido único y principal del documento -->
+  <main class="page-main">
+    <!-- <section> agrupa el Hero; aria-labelledby conecta la sección con su título -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <!-- Un solo <h1> en toda la página para mantener jerarquía correcta -->
+          <h1 id="hero-heading" class="hero-title">
+            Título principal del <span class="text-accent">Hero</span>
+          </h1>
+          <p class="hero-subtitle">
+            Subtítulo o propuesta de valor breve que resume qué ofrece el sitio.
+          </p>
+          <div class="hero-actions">
+            <a href="#seccion-1" class="btn btn-primary">Botón primario</a>
+            <a href="#contacto" class="btn btn-outline">Botón secundario</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <!-- <img> con alt descriptivo, width y height para evitar saltos visuales -->
+          <img
+            src="assets/img/hero.jpg"
+            alt="Descripción clara de la imagen principal del hero"
+            class="hero-image"
+            width="900"
+            height="600"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Primera sección de contenido: usa <article> para cada bloque repetible -->
+    <section class="content-section" id="seccion-1" aria-labelledby="sec1-heading">
+      <div class="container">
+        <!-- <h2> continúa la jerarquía después del <h1> -->
+        <h2 id="sec1-heading" class="section-title">Título de sección 1</h2>
+
+        <div class="items-grid">
+          <!-- Cada <article> representa una tarjeta/ítem independiente -->
+          <article class="item-card">
+            <!-- loading="lazy" aplaza imágenes que están debajo de la primera vista -->
+            <img
+              src="assets/img/item-1.jpg"
+              alt="Descripción del primer elemento"
+              class="card-image"
+              width="600"
+              height="360"
+              loading="lazy"
+            >
+            <div class="card-body">
+              <!-- <h3> ordena el título de la tarjeta bajo el <h2> -->
+              <h3 class="card-title">Título del elemento 1</h3>
+              <p class="card-text">Descripción corta y clara del elemento.</p>
+              <div class="card-actions">
+                <a href="#contacto" class="btn btn-primary btn-sm">Ver más</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <img
+              src="assets/img/item-2.jpg"
+              alt="Descripción del segundo elemento"
+              class="card-image"
+              width="600"
+              height="360"
+              loading="lazy"
+            >
+            <div class="card-body">
+              <h3 class="card-title">Título del elemento 2</h3>
+              <p class="card-text">Descripción corta y clara del elemento.</p>
+              <div class="card-actions">
+                <a href="#contacto" class="btn btn-primary btn-sm">Ver más</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <img
+              src="assets/img/item-3.jpg"
+              alt="Descripción del tercer elemento"
+              class="card-image"
+              width="600"
+              height="360"
+              loading="lazy"
+            >
+            <div class="card-body">
+              <h3 class="card-title">Título del elemento 3</h3>
+              <p class="card-text">Descripción corta y clara del elemento.</p>
+              <div class="card-actions">
+                <a href="#contacto" class="btn btn-primary btn-sm">Ver más</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segunda sección (útil para testimonios, planes o información complementaria) -->
+    <section class="content-section" id="seccion-2" aria-labelledby="sec2-heading">
+      <div class="container">
+        <h2 id="sec2-heading" class="section-title">Título de sección 2</h2>
+
+        <div class="cards-two-col">
+          <article class="info-card">
+            <h3 class="card-title">Bloque informativo A</h3>
+            <!-- <blockquote> marca citas o testimonios; <figcaption> asocia la autoría -->
+            <blockquote class="card-quote">
+              “Cita o texto destacado del bloque.”
+            </blockquote>
+            <figcaption class="card-author">Nombre del autor — Rol</figcaption>
+          </article>
+
+          <article class="info-card">
+            <h3 class="card-title">Bloque informativo B</h3>
+            <blockquote class="card-quote">
+              “Segunda cita o resumen clave.”
+            </blockquote>
+            <figcaption class="card-author">Nombre del autor — Rol</figcaption>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de contacto / formulario accesible -->
+    <section class="contact-section" id="contacto" aria-labelledby="contact-heading">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <h2 id="contact-heading" class="section-title">Contacto</h2>
+          <p class="contact-text">Texto breve invitando al usuario a enviar su consulta.</p>
+        </div>
+
+        <!-- Cada campo tiene su <label for="..."> vinculado al id del control -->
+        <form class="contact-form" action="#contacto" method="post">
+          <div class="form-field">
+            <label for="input-name" class="field-label">Nombre</label>
+            <input type="text" id="input-name" name="name" class="form-input" required>
+          </div>
+
+          <div class="form-field">
+            <label for="input-email" class="field-label">Correo electrónico</label>
+            <input type="email" id="input-email" name="email" class="form-input" required>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="input-message" class="field-label">Mensaje</label>
+            <textarea id="input-message" name="message" rows="4" class="form-input form-textarea" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer> es el landmark de cierre con información corporativa y enlaces -->
+  <footer class="site-footer" id="seccion-3">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#inicio" class="brand-link">NombreMarca</a>
+        <p class="footer-text">Información breve de la marca o empresa.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Enlaces</h2>
+        <ul class="footer-links">
+          <li><a href="#inicio" class="footer-link">Inicio</a></li>
+          <li><a href="#seccion-1" class="footer-link">Sección 1</a></li>
+          <li><a href="#contacto" class="footer-link">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Legal</h2>
+        <p class="footer-text">© 2026 NombreMarca. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

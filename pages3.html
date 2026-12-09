@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<!-- Declara el estándar HTML5 para que el navegador renderice en modo estándar -->
+<html lang="es">
+<!-- Indica que el idioma del documento es español para accesibilidad y buscadores -->
+<head>
+  <!-- Define la codificación UTF-8 y el escalado adaptable en dispositivos móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaDesk Web Console | Gestión de Equipos Remotos y Productividad</title>
+  <meta name="description" content="Plataforma digital para la gestión de equipos remotos, seguimiento de tareas y análisis de productividad con NovaDesk.">
+  <!-- Precarga y carga la tipografía Poppins desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Vincula la hoja de estilos externa separada en /css/styles.css -->
+  <link rel="stylesheet" href="css/style3.css">
+</head>
+<body>
+  <!-- <header> representa la cabecera del sitio; id="top" sirve como ancla para volver arriba -->
+  <header class="site-header" id="top">
+    <div class="container header-bar">
+      <!-- Enlace de marca con logo e identidad de NovaDesk -->
+      <a href="#top" class="brand-logo">
+        <!-- aria-hidden="true" oculta el ícono decorativo a lectores de pantalla -->
+        <span class="brand-icon" aria-hidden="true">❖</span>
+        <span class="brand-text">NovaDesk</span>
+      </a>
+
+      <!-- <nav> identifica el menú principal; aria-label describe el propósito de la navegación -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#features" class="nav-link">Características</a></li>
+          <li><a href="#how-it-works" class="nav-link">Cómo funciona</a></li>
+          <li><a href="#pricing" class="nav-link">Planes y precios</a></li>
+          <li><a href="#testimonials" class="nav-link">Testimonios</a></li>
+        </ul>
+      </nav>
+
+      <!-- Enlace de acción rápida hacia el llamado a la acción final -->
+      <a href="#cta" class="btn btn-primary btn-sm">Solicitar demo</a>
+    </div>
+  </header>
+
+  <!-- <main> agrupa el contenido principal y único del documento (maquetado con Grid en CSS) -->
+  <main class="page-main">
+    <!-- <section> representa el hero principal y se vincula a su encabezado con aria-labelledby -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <!-- Un solo <h1> en toda la página para definir la jerarquía principal -->
+          <h1 id="hero-title" class="hero-title">
+            Gestiona <span class="text-accent">Equipos Remotos</span> y Mide la Productividad
+          </h1>
+          <p class="hero-subtitle">
+            NovaDesk Web Console centraliza el seguimiento de tareas, el avance por proyectos y el análisis operativo en un solo lugar.
+          </p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn btn-primary">Empezar ahora →</a>
+            <a href="#pricing" class="btn btn-outline">Ver planes</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <!-- <img> incluye texto alternativo descriptivo y dimensiones para estabilidad visual -->
+          <img
+            src="img/service-2.jpg"
+            alt="Vista de la consola web NovaDesk con paneles de tareas y métricas de productividad"
+            class="hero-image"
+            width="960"
+            height="640"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de características (Features): id="features" permite saltar desde el menú -->
+    <section class="features-section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <!-- <h2> continúa la jerarquía de encabezados después del <h1> -->
+        <h2 id="features-title" class="section-title">Características</h2>
+
+        <div class="features-grid">
+          <!-- Cada <article> representa una característica independiente y autocontenida -->
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <h3 class="card-title">Seguimiento de Tareas</h3>
+            <p class="card-text">
+              Organiza pendientes por prioridad, responsable y fecha de entrega con estados claros para cada equipo.
+            </p>
+            <div class="card-footer-row">
+              <a href="#how-it-works" class="card-link">Ver flujo →</a>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◔</span>
+            <h3 class="card-title">Análisis de Productividad</h3>
+            <p class="card-text">
+              Consulta tiempos de resolución, avance de objetivos y carga de trabajo con indicadores fáciles de leer.
+            </p>
+            <div class="card-footer-row">
+              <a href="#how-it-works" class="card-link">Ver flujo →</a>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">⇄</span>
+            <h3 class="card-title">Coordinación Remota</h3>
+            <p class="card-text">
+              Mantén alineadas áreas en distintas zonas horarias mediante reportes estructurados y sin fricción.
+            </p>
+            <div class="card-footer-row">
+              <a href="#how-it-works" class="card-link">Ver flujo →</a>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">⚑</span>
+            <h3 class="card-title">Alertas y Bloqueos</h3>
+            <p class="card-text">
+              Detecta retrasos y tareas detenidas a tiempo para reasignar prioridades antes del cierre.
+            </p>
+            <div class="card-footer-row">
+              <a href="#how-it-works" class="card-link">Ver flujo →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección "Cómo funciona": explica el proceso paso a paso -->
+    <section class="workflow-section" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="container">
+        <h2 id="workflow-title" class="section-title">Cómo funciona</h2>
+
+        <div class="workflow-grid">
+          <!-- Cada paso es un <article> con su orden numérico -->
+          <article class="step-card">
+            <span class="step-badge">Paso 01</span>
+            <h3 class="card-title">Configura tu espacio y equipos</h3>
+            <p class="card-text">
+              Crea tus áreas de trabajo, define metas semanales e invita a los miembros remotos.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-badge">Paso 02</span>
+            <h3 class="card-title">Asigna y da seguimiento a tareas</h3>
+            <p class="card-text">
+              Registra avances, comentarios clave y prioridades visibles en cada tablero operativo.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-badge">Paso 03</span>
+            <h3 class="card-title">Revisa métricas y optimiza</h3>
+            <p class="card-text">
+              Analiza el rendimiento del equipo para mejorar tiempos de entrega y planificación.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de planes y precios (maquetada con Grid en CSS) -->
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 id="pricing-title" class="section-title">Planes y precios</h2>
+
+        <div class="pricing-grid">
+          <!-- Cada plan va dentro de un <article> independiente -->
+          <article class="pricing-card">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-price">$19 <span class="plan-period">/ mes</span></p>
+            <p class="card-text">Para equipos pequeños que buscan ordenar tareas remotas.</p>
+            <ul class="plan-list">
+              <li>Hasta 10 usuarios activos</li>
+              <li>Tableros de tareas ilimitados</li>
+              <li>Resumen semanal de avance</li>
+            </ul>
+            <div class="card-footer-row">
+              <a href="#cta" class="btn btn-outline btn-full">Seleccionar Starter</a>
+            </div>
+          </article>
+
+          <article class="pricing-card pricing-card-featured">
+            <h3 class="plan-name">Growth</h3>
+            <p class="plan-price">$49 <span class="plan-period">/ mes</span></p>
+            <p class="card-text">Para equipos en crecimiento que necesitan análisis de productividad.</p>
+            <ul class="plan-list">
+              <li>Hasta 50 usuarios activos</li>
+              <li>Panel de métricas y productividad</li>
+              <li>Control de prioridades y alertas</li>
+            </ul>
+            <div class="card-footer-row">
+              <a href="#cta" class="btn btn-primary btn-full">Seleccionar Growth</a>
+            </div>
+          </article>
+
+          <article class="pricing-card">
+            <h3 class="plan-name">Enterprise</h3>
+            <p class="plan-price">$99 <span class="plan-period">/ mes</span></p>
+            <p class="card-text">Para empresas con múltiples áreas y necesidades operativas amplias.</p>
+            <ul class="plan-list">
+              <li>Usuarios ilimitados</li>
+              <li>Múltiples espacios de trabajo</li>
+              <li>Reportes avanzados y soporte</li>
+            </ul>
+            <div class="card-footer-row">
+              <a href="#cta" class="btn btn-outline btn-full">Seleccionar Enterprise</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de testimonios: usa <blockquote> para citas y <figcaption> para la autoría -->
+    <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 id="testimonials-title" class="section-title">Testimonios</h2>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <blockquote class="testimonial-quote">
+              “NovaDesk ordenó el seguimiento diario de nuestro equipo remoto y nos dio claridad real sobre el avance de cada entrega.”
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <img
+                src="img/hero-moto.jpg"
+                alt="Foto de perfil de Camila Restrepo"
+                class="avatar-img"
+                width="44"
+                height="44"
+                loading="lazy"
+              >
+              <span class="author-info">
+                <strong class="author-name">Camila Restrepo</strong>
+                <span class="author-role">Líder de Operaciones, NorteDigital</span>
+              </span>
+            </figcaption>
+          </article>
+
+          <article class="testimonial-card">
+            <blockquote class="testimonial-quote">
+              “La vista de productividad nos ayudó a detectar cuellos de botella a tiempo sin saturar al equipo de reuniones.”
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <img
+                src="img/1n.jpg"
+                alt="Foto de perfil de Andrés Gómez"
+                class="avatar-img"
+                width="44"
+                height="44"
+                loading="lazy"
+              >
+              <span class="author-info">
+                <strong class="author-name">Andrés Gómez</strong>
+                <span class="author-role">Gerente de Proyecto, AndinaSoft</span>
+              </span>
+            </figcaption>
+          </article>
+
+          <article class="testimonial-card">
+            <blockquote class="testimonial-quote">
+              “Es una consola directa y fácil de adoptar; desde la primera semana tuvimos mejor visibilidad de tareas y metas.”
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <img
+                src="img/model-racer.jpg"
+                alt="Foto de perfil de Valeria Mejía"
+                class="avatar-img"
+                width="44"
+                height="44"
+                loading="lazy"
+              >
+              <span class="author-info">
+                <strong class="author-name">Valeria Mejía</strong>
+                <span class="author-role">Coordinadora de Producto, Cloudo</span>
+              </span>
+            </figcaption>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de llamado a la acción final (CTA) con formulario accesible -->
+    <section class="cta-section" id="cta" aria-labelledby="cta-title">
+      <div class="container cta-layout">
+        <div class="cta-copy">
+          <h2 id="cta-title" class="section-title">Empieza hoy con NovaDesk Web Console</h2>
+          <p class="cta-text">
+            Solicita una presentación o escríbenos para adaptar el plan ideal a la operación de tu equipo remoto.
+          </p>
+        </div>
+
+        <!-- <form> agrupa los campos; cada <label> se asocia a su campo con for="id" -->
+        <form class="cta-form" action="#cta" method="post">
+          <div class="form-group">
+            <label for="full-name" class="form-label">Nombre completo</label>
+            <input
+              type="text"
+              id="full-name"
+              name="full_name"
+              class="form-input"
+              placeholder="Ej. Juan Medina"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="work-email" class="form-label">Correo corporativo</label>
+            <!-- type="email" solicita formato de correo electrónico -->
+            <input
+              type="email"
+              id="work-email"
+              name="work_email"
+              class="form-input"
+              placeholder="nombre@empresa.com"
+              required
+            >
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="team-notes" class="form-label">Tamaño de equipo o consulta</label>
+            <!-- <textarea> permite redactar mensajes de varias líneas -->
+            <textarea
+              id="team-notes"
+              name="team_notes"
+              rows="3"
+              class="form-input form-textarea"
+              placeholder="Cuéntanos cuántas personas integran tu equipo y qué buscas mejorar..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- Botón de envío con alineación horizontal controlada por Flexbox -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer> contiene la información corporativa y enlaces (distribuido en columnas con Grid) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#top" class="brand-logo">
+          <span class="brand-icon" aria-hidden="true">❖</span>
+          <span class="brand-text">NovaDesk</span>
+        </a>
+        <p class="footer-text">
+          Consola web operativa para gestión de equipos remotos, seguimiento de tareas y análisis de productividad.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Secciones</h2>
+        <ul class="footer-links">
+          <li><a href="#features" class="footer-link">Características</a></li>
+          <li><a href="#how-it-works" class="footer-link">Cómo funciona</a></li>
+          <li><a href="#pricing" class="footer-link">Planes y precios</a></li>
+          <li><a href="#testimonials" class="footer-link">Testimonios</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Información corporativa</h2>
+        <ul class="footer-links">
+          <li class="footer-meta">Medellín, Colombia</li>
+          <li class="footer-meta">contacto@novadesk.io</li>
+          <li><a href="#cta" class="footer-link">Contactar equipo comercial</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-copy">© 2026 NovaDesk. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

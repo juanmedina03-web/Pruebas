@@ -1,0 +1,513 @@
+/* ==========================================================================
+   1. VARIABLES DEL SISTEMA DE DISEÑO
+   Centraliza colores, tipografía y radios en un solo lugar.
+   ========================================================================== */
+:root {
+  --color-bg: #111214;
+  --color-surface: #1c1e22;
+  --color-surface-elevated: #24272c;
+  --color-footer: #0b0c0e;
+  --color-accent: #f4b41a;
+  --color-accent-hover: #ffc436;
+  --color-on-accent: #111214;
+  --color-text: #ffffff;
+  --color-text-muted: #b8bec7;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --font-main: "Poppins", sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+/* ==========================================================================
+   2. RESET BÁSICO Y ESTILOS GENERALES
+   Normaliza cajas, evita desbordes horizontales y define contenedores base.
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  /* Incluye padding y borde dentro del ancho/alto total */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  /* Impide scroll horizontal accidental desde 320px */
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section,
+footer {
+  /* Compensa la altura del header fijo al saltar a un ancla (#id) */
+  scroll-margin-top: 4.5rem;
+}
+
+.container {
+  /* Centra el contenido y deja márgenes laterales en móvil */
+  width: min(100% - 2rem, 1140px);
+  margin-inline: auto;
+}
+
+/* Oculta etiquetas visualmente sin ocultarlas a lectores de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   3. BOTONES Y ESTADOS INTERACTIVOS
+   Estilos compartidos de botones, hover, active y foco por teclado.
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn-outline {
+  background-color: rgba(17, 18, 20, 0.55);
+  color: var(--color-text);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-text);
+  color: var(--color-on-accent);
+  border-color: var(--color-text);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.btn-xs {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2.5px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   4. HEADER Y NAVEGACIÓN (FLEXBOX)
+   Alinea logo, enlaces y botón con Flexbox.
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(11, 12, 14, 0.92);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 0.75rem;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(244, 180, 26, 0.16);
+  color: var(--color-accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.main-nav {
+  order: 3;
+  width: 100%;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   5. HERO PRINCIPAL
+   Ubica la imagen de fondo, un degradado oscuro y el bloque de texto.
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  padding-block: 4rem;
+  overflow: hidden;
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.hero-section::after {
+  /* Oscurece la imagen para que el texto blanco y amarillo sea legible */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 18, 20, 0.45) 0%,
+    rgba(17, 18, 20, 0.78) 45%,
+    rgba(17, 18, 20, 0.9) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin-left: auto;
+}
+
+.hero-title {
+  font-size: clamp(1.85rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.85rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+  color: var(--color-text-muted);
+  max-width: 42ch;
+  margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   6. SECCIONES DE TARJETAS Y EDITORIAL (CSS GRID)
+   Construye rejillas con gap y distribuye el contenido interno con Flexbox.
+   ========================================================================== */
+.catalog-section,
+.editorial-section {
+  padding-block: 3rem;
+}
+
+.editorial-section {
+  padding-top: 1rem;
+}
+
+.section-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.cards-grid,
+.stack-list,
+.editorial-layout {
+  display: grid;
+  /* minmax(0, 1fr) evita que elementos hijos estiren la columna en móvil */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.editorial-layout {
+  gap: 2.25rem;
+}
+
+.media-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.media-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244, 180, 26, 0.45);
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card-text,
+.card-meta {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.card-meta {
+  margin-bottom: 0.25rem;
+}
+
+/* ==========================================================================
+   7. FOOTER Y FORMULARIO DE CONTACTO
+   Organiza información, redes sociales y formulario de contacto.
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-footer);
+  border-top: 1px solid var(--color-border);
+  padding-top: 2.75rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-bottom: 2.25rem;
+}
+
+.footer-logo {
+  margin-bottom: 0.85rem;
+}
+
+.footer-copy,
+.footer-contact-line {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.footer-heading {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.form-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.btn-submit {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--color-border);
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.footer-legal {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES (TABLET Y ESCRITORIO)
+   Escala el diseño mobile-first a partir de 768px.
+   ========================================================================== */
+@media (min-width: 768px) {
+  /* Alinea el menú en la misma fila del encabezado */
+  .main-nav {
+    order: 0;
+    width: auto;
+  }
+
+  /* 3 columnas para Modelos Destacados */
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* 2 columnas para Nuestros Servicios y Últimos Artículos */
+  .editorial-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  /* 2 columnas en el bloque superior del footer */
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: start;
+  }
+
+  /* Nombre y correo en dos columnas; asunto a ancho completo */
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+}-
+
+### Por qué este enfoque es bueno para tu prueba ###
+* **No usa trucos raros:** Todo es HTML semántico claro y CSS directo (`flex`, `grid`, `gap`, `clamp()`, variables y *media queries*).
+* **Evita desbordes en móvil:** Usar `minmax(0, 1fr)` en las rejillas impide que un *input* o una tarjeta estire el ancho de la pantalla más allá de los 320 px.
+* **Fácil de defender:** Si te preguntan por qué usaste `<article>` en modelos, servicios y artículos, o por qué usaste Grid para las columnas y Flexbox para el *header* y botones, tienes una respuesta clara y directa[cite: 4].
+
+¿Quieres que revisemos algún detalle específico del diseño o cómo armar el `.zip` antes de entregarlo?

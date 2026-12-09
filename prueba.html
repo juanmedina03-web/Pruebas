@@ -1,0 +1,374 @@
+<!-- Declara el estándar HTML5 para que el navegador renderice en modo estándar -->
+<!DOCTYPE html>
+<!-- Indica que el idioma principal del contenido es español (ayuda a lectores de pantalla y SEO) -->
+<html lang="es">
+<head>
+  <!-- Define la codificación UTF-8 para soportar tildes, ñ y caracteres especiales -->
+  <meta charset="UTF-8">
+  <!-- Configura el viewport para diseño responsive desde 320px -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título de la pestaña del navegador -->
+  <title>Altura Cowork | Espacios de trabajo en Medellín</title>
+  <!-- Metadato descriptivo para buscadores y previsualizaciones -->
+  <meta name="description" content="Escritorios flexibles, oficinas privadas y salas de reunión en Medellín para freelancers, startups y equipos remotos.">
+
+  <!-- Fuente Poppins de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos propia -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- <header> es un landmark semántico para la cabecera principal (logo y navegación) -->
+  <header class="site-header" id="home">
+    <div class="container header-container">
+      <!-- <a> con href="#home" representa un enlace de navegación, no un botón ni un <div> -->
+      <a href="#home" class="brand-logo">
+        <!-- <span> agrupa en línea la palabra "Cowork" para darle color de acento sin romper el flujo del texto -->
+        Altura <span class="brand-accent">Cowork</span>
+      </a>
+
+      <!-- <nav> marca un bloque de enlaces de navegación; aria-label diferencia este menú de otros <nav> -->
+      <nav class="main-nav desktop-nav" aria-label="Navegación principal">
+        <!-- <ul> agrupa una lista no ordenada de enlaces de navegación -->
+        <ul class="nav-list">
+          <!-- <li> representa cada ítem individual de la lista -->
+          <li><a href="#home" class="nav-link">Inicio</a></li>
+          <li><a href="#about" class="nav-link">Nosotros</a></li>
+          <li><a href="#spaces" class="nav-link">Espacios</a></li>
+          <li><a href="#faq" class="nav-link">Preguntas</a></li>
+          <li><a href="#testimonials" class="nav-link">Opiniones</a></li>
+          <li><a href="#pricing" class="nav-link">Precios</a></li>
+        </ul>
+      </nav>
+
+      <!-- <details> crea un disclosure nativo sin JavaScript para abrir/cerrar el menú en móvil -->
+      <details class="mobile-menu">
+        <!-- <summary> es el encabezado interactivo obligatorio dentro de <details> que actúa como disparador -->
+        <summary class="menu-toggle" aria-label="Abrir menú de navegación">
+          <!-- <svg> con aria-hidden="true" oculta el ícono decorativo a lectores de pantalla -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </summary>
+        <!-- Segundo <nav> con aria-label propio para distinguir el menú móvil del de escritorio -->
+        <nav class="mobile-nav" aria-label="Menú móvil">
+          <ul class="mobile-nav-list">
+            <li><a href="#home" class="nav-link">Inicio</a></li>
+            <li><a href="#about" class="nav-link">Nosotros</a></li>
+            <li><a href="#spaces" class="nav-link">Espacios</a></li>
+            <li><a href="#faq" class="nav-link">Preguntas</a></li>
+            <li><a href="#testimonials" class="nav-link">Opiniones</a></li>
+            <li><a href="#pricing" class="nav-link">Precios</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <!-- <main> identifica el contenido principal y único del documento (excluyendo header y footer) -->
+  <main>
+    <!-- <section> agrupa temáticamente la portada principal y se vincula a su título con aria-labelledby -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-content">
+        <!-- <h1> es el único encabezado principal de la página para mantener la jerarquía semántica -->
+        <h1 id="hero-heading" class="hero-title">
+          <span class="text-accent">Espacios que impulsan</span> tu forma de trabajar
+        </h1>
+        <!-- <p> representa un párrafo de texto descriptivo -->
+        <p class="hero-subtitle">
+          Escritorios, oficinas y salas listas para que tu equipo se concentre, se reúna y crezca sin preocuparse por nada más.
+        </p>
+
+        <!-- <form> define un formulario semántico para enviar datos -->
+        <form action="#home" class="inline-form">
+          <div class="input-group">
+            <!-- <label> asocia un texto accesible al input mediante el atributo "for" -->
+            <label for="hero-email" class="visually-hidden">Correo electrónico</label>
+            <!-- <input type="email"> exige formato de correo válido de forma nativa -->
+            <input
+              type="email"
+              id="hero-email"
+              name="email"
+              class="form-input"
+              placeholder="tu@correo.com"
+              required
+              autocomplete="email"
+            >
+            <span class="error-message" aria-live="polite">Por favor ingresa un correo válido.</span>
+          </div>
+          <!-- <button type="submit"> es una acción de envío (a diferencia de <a> que navega) -->
+          <button type="submit" class="btn-primary">Reservar visita</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- <section> temático para "Nosotros" con su propio id para anclas de navegación -->
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-text">
+          <span class="section-badge">Nosotros</span>
+          <!-- <h2> sigue el orden jerárquico correcto debajo de <h1> sin saltar niveles -->
+          <h2 id="about-heading" class="section-title">Un lugar pensado para concentrarte y conectar</h2>
+          <p class="section-description">
+            Tenemos tres sedes en El Poblado, Laureles y Envigado con internet de fibra, café de origen y comunidad. Llegas con tu portátil y nosotros nos encargamos del resto.
+          </p>
+          <a href="#spaces" class="text-link">Ver espacios →</a>
+        </div>
+
+        <div class="about-media">
+          <!-- Guarda tu imagen en: assets/img/nosotros-cowork.jpg (y ajusta el nombre/extensión si usas otro archivo) -->
+          <!-- <img> incrusta una imagen con alt descriptivo, dimensiones width/height y carga diferida -->
+          <img
+            src="assets/img/nosotros-cowork.jpg"
+            alt="Equipo de personas trabajando juntas con sus portátiles en una mesa de coworking luminosa"
+            width="800"
+            height="533"
+            loading="lazy"
+            class="about-image"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- <section> temático para los tipos de espacios -->
+    <section class="spaces-section" id="spaces" aria-labelledby="spaces-heading">
+      <div class="container">
+        <!-- <header> dentro de <section> agrupa el título y la introducción de esta sección -->
+        <header class="section-header">
+          <span class="section-badge">Espacios</span>
+          <h2 id="spaces-heading" class="section-title">Planes para cada etapa de tu equipo</h2>
+          <p class="section-description">
+            Freelancers, startups y equipos remotos ya trabajan con nosotros todos los días.
+          </p>
+        </header>
+
+        <div class="cards-grid">
+          <!-- <article> representa una tarjeta/unidad de contenido independiente y autocontenida -->
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <!-- <h3> va debajo de <h2> respetando la jerarquía de encabezados -->
+            <h3 class="card-title">Escritorio flexible</h3>
+            <p class="card-text">Elige cualquier puesto libre y trabaja el día que quieras.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l8-4v18"></path>
+                <path d="M19 21V11l-6-4"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">Oficina privada</h3>
+            <p class="card-text">Un espacio cerrado para tu equipo, con llave y mobiliario incluido.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">Salas de reunión</h3>
+            <p class="card-text">Resérvalas por horas, con pantalla y videollamada listas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section> para preguntas frecuentes y suscripción al boletín -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid">
+        <div class="faq-list">
+          <h2 id="faq-heading" class="section-title">Preguntas frecuentes</h2>
+
+          <!-- <details> + <summary> crean acordeones nativos accesibles sin escribir JavaScript -->
+          <details class="faq-item">
+            <summary class="faq-question">¿Puedo visitar antes de pagar?</summary>
+            <p class="faq-answer">Sí. Reserva una visita gratis y trabaja un día completo con nosotros.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">¿Qué incluye la membresía?</summary>
+            <p class="faq-answer">Internet, café, impresión básica, lockers y acceso a eventos de la comunidad.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">¿Puedo cambiar de plan?</summary>
+            <p class="faq-answer">Claro. Puedes subir o bajar de plan cada mes sin penalidad.</p>
+          </details>
+        </div>
+
+        <div class="newsletter-box">
+          <h2 class="section-title">¿Quieres conocer Altura?</h2>
+          <p class="section-description">
+            Suscríbete a nuestro boletín y recibe eventos, promociones y novedades de la comunidad.
+          </p>
+
+          <form action="#faq" class="stacked-form">
+            <div class="input-group">
+              <label for="newsletter-email" class="visually-hidden">Tu correo electrónico</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                name="newsletter_email"
+                class="form-input"
+                placeholder="tu@correo.com"
+                required
+                autocomplete="email"
+              >
+              <span class="error-message" aria-live="polite">Por favor ingresa un correo válido.</span>
+            </div>
+            <button type="submit" class="btn-primary">Suscribirme</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section> para testimonios de la comunidad -->
+    <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-badge">Opiniones</span>
+          <h2 id="testimonials-heading" class="section-title">Lo que dice nuestra comunidad</h2>
+        </header>
+
+        <div class="testimonials-track">
+          <!-- <article> modela cada opinión como un bloque independiente -->
+          <article class="testimonial-card" id="testimonial-1">
+            <!-- <figure> asocia la cita (<blockquote>) con la autoría (<figcaption>) -->
+            <figure class="testimonial-figure">
+              <!-- <blockquote> marca semánticamente una cita extraída de otra persona -->
+              <blockquote class="testimonial-quote">
+                <p>"Desde que trabajo en Altura soy el doble de productiva. Y el café es buenísimo."</p>
+              </blockquote>
+              <!-- <figcaption> identifica a la persona que emitió la cita dentro de <figure> -->
+              <figcaption class="testimonial-author">
+                <span class="author-avatar" aria-hidden="true">LM</span>
+                <div class="author-info">
+                  <!-- <strong> resalta el nombre del autor con importancia semántica -->
+                  <strong class="author-name">Laura Mejía</strong>
+                  <span class="author-role">Diseñadora freelance</span>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="testimonial-card" id="testimonial-2">
+            <figure class="testimonial-figure">
+              <blockquote class="testimonial-quote">
+                <p>"Pasamos de tres a doce personas sin cambiar de oficina. Crecieron con nosotros."</p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <span class="author-avatar" aria-hidden="true">AC</span>
+                <div class="author-info">
+                  <strong class="author-name">Andrés Cardona</strong>
+                  <span class="author-role">CEO de una startup</span>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="testimonial-card" id="testimonial-3">
+            <figure class="testimonial-figure">
+              <blockquote class="testimonial-quote">
+                <p>"Encontré una comunidad increíble. Ya no trabajo sola desde la casa."</p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <span class="author-avatar" aria-hidden="true">SR</span>
+                <div class="author-info">
+                  <strong class="author-name">Sofía Rendón</strong>
+                  <span class="author-role">Desarrolladora remota</span>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <!-- <nav> agrupa los enlaces indicadores para saltar entre tarjetas del carrusel -->
+        <nav class="carousel-dots" aria-label="Navegar entre opiniones">
+          <a href="#testimonial-1" class="dot-link" aria-label="Ver opinión de Laura Mejía"></a>
+          <a href="#testimonial-2" class="dot-link" aria-label="Ver opinión de Andrés Cardona"></a>
+          <a href="#testimonial-3" class="dot-link" aria-label="Ver opinión de Sofía Rendón"></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- <section> opcional (Plus) para los planes y precios -->
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-badge">Precios</span>
+          <h2 id="pricing-heading" class="section-title">Elige tu membresía mensual</h2>
+        </header>
+
+        <div class="cards-grid">
+          <article class="pricing-card">
+            <h3 class="plan-name">Flexible</h3>
+            <p class="plan-price">350.000 COP <span class="plan-period">/ mes</span></p>
+            <ul class="plan-features">
+              <li>10 días al mes</li>
+              <li>Internet y café incluidos</li>
+              <li>Acceso a las 3 sedes</li>
+            </ul>
+            <a href="#faq" class="btn-outline">Quiero este plan</a>
+          </article>
+
+          <article class="pricing-card pricing-featured">
+            <span class="featured-tag">Más popular</span>
+            <h3 class="plan-name">Equipo</h3>
+            <p class="plan-price">1.200.000 COP <span class="plan-period">/ mes</span></p>
+            <ul class="plan-features">
+              <li>Oficina privada para 4 personas</li>
+              <li>10 horas de sala de reunión</li>
+              <li>Dirección comercial</li>
+            </ul>
+            <a href="#faq" class="btn-primary">Quiero este plan</a>
+          </article>
+
+          <article class="pricing-card">
+            <h3 class="plan-name">Empresa</h3>
+            <p class="plan-price">2.500.000 COP <span class="plan-period">/ mes</span></p>
+            <ul class="plan-features">
+              <li>Piso privado para 10 personas</li>
+              <li>Salas de reunión ilimitadas</li>
+              <li>Soporte prioritario</li>
+            </ul>
+            <a href="#faq" class="btn-outline">Quiero este plan</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer> es el landmark semántico de cierre con derechos de autor y enlaces finales -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <p class="copyright">© 2026 Altura Cowork. Todos los derechos reservados.</p>
+
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <a href="#about" class="footer-link">Nosotros</a>
+        <a href="#spaces" class="footer-link">Espacios</a>
+        <a href="#testimonials" class="footer-link">Opiniones</a>
+        <a href="#home" class="footer-link back-to-top">Volver arriba ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,794 @@
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO (:root)
+   Define colores, tipografía y radios en un solo lugar para reutilizarlos
+   con var(--...) sin repetir valores sueltos ni usar !important.
+   ========================================================================== */
+:root {
+  --color-bg: #140b1e;
+  --color-surface: #231533;
+  --color-surface-card: #1b1126;
+  --color-footer: #0c0812;
+  --color-text: #ffffff;
+  --color-muted: #b8acc9;
+  --color-accent: #a855f7;
+  --color-accent-hover: #c084fc;
+  --color-gradient: linear-gradient(90deg, #ec4899 0%, #9333ea 100%);
+  --color-on-accent: #ffffff;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --font-main: "Poppins", sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+}
+
+/* ==========================================================================
+   2. RESET Y BASE
+   Se agarra de *, html, body, img, ul, a y de las clases .container,
+   .visually-hidden y .text-accent para fijar reglas generales y evitar desbordes.
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  /* Incluye padding y borde dentro del ancho/alto total de cada elemento */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  /* Aplica fuente, fondo y color base; overflow-x: hidden evita scroll horizontal */
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  /* Se agarra de los .container del HTML para centrar y limitar el ancho */
+  width: min(100% - 2rem, 1180px);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  /* Oculta encabezados de sección que ya tienen lectura visual en el diseño */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.text-accent {
+  /* Se agarra de <span class="text-accent"> en el <h1> para resaltar "Negocio" */
+  color: var(--color-accent-hover);
+}
+
+/* ==========================================================================
+   3. BOTONES Y ESTADOS INTERACTIVOS (FLEXBOX)
+   Se agarra de enlaces y botones con .btn y sus variantes (.btn-primary,
+   .btn-outline, .btn-gradient, .btn-sm, .btn-pill, .btn-full) y estados de foco.
+   ========================================================================== */
+.btn {
+  /* Flexbox centra texto e ícono y asegura área táctil mínima de 44px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.btn-gradient {
+  background-image: var(--color-gradient);
+  color: var(--color-on-accent);
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.08);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn-pill {
+  min-height: 34px;
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  color: var(--color-on-accent);
+}
+
+.btn-pill-cyan {
+  background-color: #0284c7;
+}
+
+.btn-pill-green {
+  background-color: #16a34a;
+}
+
+.btn-pill-coral {
+  background-color: #f97316;
+}
+
+.btn-pill-pink {
+  background-color: #d946ef;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  /* Mantiene visible el foco al navegar con teclado */
+  outline: 2.5px solid var(--color-accent-hover);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   4. HEADER Y NAVEGACIÓN (FLEXBOX)
+   Se agarra de <header class="site-header">, .header-bar, .brand-logo,
+   .brand-icon, .main-nav, .nav-list y .nav-link.
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(20, 11, 30, 0.94);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 0.8rem;
+}
+
+.header-bar {
+  /* Flexbox reparte logo, navegación y botón en una fila adaptable */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.9rem;
+}
+
+.main-nav {
+  /* En móvil baja a una tercera fila ocupando todo el ancho */
+  order: 3;
+  width: 100%;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   5. ESTRUCTURA PRINCIPAL DEL CONTENIDO (CSS GRID)
+   Se agarra de <main class="page-main"> y sus secciones hijas para organizar
+   el flujo principal de la landing con CSS Grid y separación con gap.
+   ========================================================================== */
+.page-main {
+  /* Estructura principal del contenido con CSS Grid */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+  padding-block: 2.5rem 3.5rem;
+}
+
+.page-main > section {
+  /* Compensa la altura del header sticky al navegar con enlaces #id */
+  scroll-margin-top: 5rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.section-cta-center {
+  /* Flexbox centra el botón "Ver Portfolio Completo" debajo de las tarjetas */
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
+   6. HERO PRINCIPAL (FLEXBOX)
+   Se agarra de .hero-layout, .hero-content, .hero-title, .hero-subtitle,
+   .hero-actions, .hero-media y .hero-image.
+   ========================================================================== */
+.hero-layout {
+  /* Flexbox alinea texto, botones e imagen en columna en móvil y fila en desktop */
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.hero-subtitle {
+  color: var(--color-muted);
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  max-width: 48ch;
+}
+
+.hero-actions {
+  /* Flexbox alinea los botones del Hero en horizontal */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.hero-image {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   7. MÉTRICAS, SERVICIOS Y PROYECTOS DESTACADOS (GRID + FLEX INTERNO)
+   Se agarra de .metrics-grid, .cards-grid, .featured-grid y de las tarjetas
+   (.metric-card, .service-card, .featured-card) y su contenido interno.
+   ========================================================================== */
+.metrics-grid,
+.cards-grid,
+.featured-grid {
+  /* CSS Grid organiza las tarjetas con gap; minmax(0, 1fr) evita desbordes */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.metric-card,
+.featured-card {
+  /* Flexbox en columna ordena el contenido dentro de cada tarjeta */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 1rem;
+}
+
+.metric-number {
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 0.3rem;
+}
+
+.metric-label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.service-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-media {
+  position: relative;
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.card-corner-icon {
+  /* Posiciona el pequeño ícono de esquina sobre la foto de cada servicio */
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.25);
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.card-body {
+  /* Flexbox en columna distribuye título, categoría, descripción y botón */
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.card-category {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.card-category-cyan {
+  color: #38bdf8;
+}
+
+.card-category-green {
+  color: #4ade80;
+}
+
+.card-category-coral {
+  color: #fb923c;
+}
+
+.card-category-pink {
+  color: #e879f9;
+}
+
+.card-text {
+  font-size: 0.86rem;
+  color: var(--color-muted);
+  flex-grow: 1;
+}
+
+.card-footer-row {
+  /* Flexbox alinea botones o enlaces en la parte inferior de la tarjeta */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-accent-hover);
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   8. TESTIMONIOS (GRID + FLEXBOX PARA AUTORÍA)
+   Se agarra de .testimonials-grid, .testimonial-card, .quote-mark, .stars,
+   .testimonial-quote, .testimonial-author, .avatar-img y .author-meta.
+   ========================================================================== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.testimonial-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.quote-mark {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-accent-hover);
+  font-weight: 700;
+}
+
+.stars {
+  color: #fbbf24;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.testimonial-quote {
+  font-size: 0.92rem;
+  color: var(--color-text);
+  flex-grow: 1;
+}
+
+.testimonial-author {
+  /* Flexbox alinea horizontalmente avatar y datos del cliente */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.avatar-img {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.author-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.author-role {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   9. CONTACTO Y FORMULARIO
+   Se agarra de .contact-section, .contact-layout, .contact-info,
+   .contact-list, .contact-item, .social-links, .contact-card y .form-control.
+   ========================================================================== */
+.contact-section {
+  background-color: var(--color-footer);
+  border-top: 1px solid var(--color-border);
+  padding-block: 3.5rem;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-lead {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  max-width: 46ch;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.contact-item {
+  /* Flexbox alinea ícono y datos de contacto en fila */
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  flex-shrink: 0;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-label {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.contact-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.social-block {
+  margin-top: 0.4rem;
+}
+
+.social-title {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-bottom: 0.6rem;
+}
+
+.social-links {
+  /* Flexbox alinea los íconos sociales en horizontal */
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-link:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.contact-card {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+.form-card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-label {
+  font-size: 0.84rem;
+  color: var(--color-muted);
+}
+
+.form-control {
+  /* Se agarra de <input> y <textarea> con clase .form-control */
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* ==========================================================================
+   10. FOOTER (GRID + FLEXBOX)
+   Se agarra de <footer class="site-footer">, .footer-grid, .footer-col y
+   .footer-copy para la barra inferior de cierre.
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-footer);
+  border-top: 1px solid var(--color-border);
+  padding-block: 1.25rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   11. MEDIA QUERIES (TABLET >= 768px Y DESKTOP >= 1024px)
+   Escala el diseño mobile-first a varias columnas sin scroll horizontal.
+   ========================================================================== */
+@media (min-width: 768px) {
+  .main-nav {
+    order: 0;
+    width: auto;
+  }
+
+  .metrics-grid,
+  .cards-grid,
+  .featured-grid,
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-col:last-child {
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-layout {
+    /* Flexbox en fila para colocar texto a la izquierda e imagen a la derecha */
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-content {
+    flex: 1 1 50%;
+  }
+
+  .hero-media {
+    flex: 1 1 46%;
+  }
+
+  .metrics-grid,
+  .cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .featured-grid,
+  .testimonials-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

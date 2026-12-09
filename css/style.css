@@ -1,0 +1,430 @@
+/* ==========================================================================
+   1. TOKENS DEL SISTEMA DE DISEÑO
+   Centraliza colores, tipografía y radios en variables CSS para mantener
+   coherencia visual y cambiar valores desde un solo lugar.
+   ========================================================================== */
+:root {
+  /* Paleta de colores: fondo principal, superficies, acento y estados */
+  --color-bg: #0F1720;
+  --color-surface: #1A2535;
+  --color-footer: #131D2A;
+  --color-accent: #FFB347;
+  --color-text: #FFFFFF;
+  --color-muted: #94A3B8;
+  --color-on-accent: #0F1720;
+  --color-error: #FF6B6B;
+
+  /* Familia tipográfica y radios de borde reutilizables */
+  --font-main: 'Poppins', sans-serif;
+  --radius-pill: 999px;
+  --radius-card: 20px;
+}
+
+/* ==========================================================================
+   2. RESET BÁSICO Y ESTILOS GENERALES
+   Normaliza el comportamiento entre navegadores y fija reglas base del sitio.
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  /* Incluye padding y border dentro del ancho/alto total para evitar desbordes */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Desplazamiento suave al navegar hacia anclas (#id) */
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  /* Aplica la tipografía base, el tema oscuro y evita scroll horizontal accidental */
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  /* Evita que las imágenes superen su contenedor y elimina el hueco inferior de línea */
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul {
+  /* Elimina las viñetas por defecto de las listas */
+  list-style: none;
+}
+
+a {
+  /* Hereda el color del texto padre y quita el subrayado predeterminado */
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  /* Espaciado vertical estándar y compensación para que el header fijo no tape anclas */
+  padding: 4rem 0;
+  scroll-margin-top: 5rem;
+}
+
+.container {
+  /* Centra el contenido y limita su ancho máximo en pantallas grandes */
+  width: 90%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* Oculta texto visualmente pero lo mantiene accesible para lectores de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   3. TIPOGRAFÍA Y COMPONENTES REUTILIZABLES
+   Estilos compartidos para títulos, etiquetas, botones y foco accesible.
+   ========================================================================== */
+.text-accent {
+  /* Resalta palabras clave con el color principal de marca */
+  color: var(--color-accent);
+}
+
+.section-badge {
+  /* Etiqueta tipo píldora para categorizar cada sección */
+  display: inline-block;
+  background-color: rgba(255, 179, 71, 0.15);
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  /* Escala fluida con clamp() entre móvil y escritorio sin romper la jerarquía */
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.section-description {
+  /* Texto secundario con menor contraste para no competir con el título */
+  color: var(--color-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-header {
+  /* Limita el ancho de lectura de la cabecera de sección */
+  max-width: 650px;
+  margin-bottom: 2.5rem;
+}
+
+/* Base común para botones principales y secundarios */
+.btn-primary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Mínimo de 48px de alto para facilitar el toque en pantallas táctiles */
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid var(--color-accent);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+  /* Botón sólido de alto contraste para acciones principales */
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-primary:hover {
+  background-color: #ffc26b;
+  border-color: #ffc26b;
+}
+
+.btn-outline {
+  /* Botón con borde para acciones secundarias o planes */
+  background-color: transparent;
+  color: var(--color-accent);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-primary:active,
+.btn-outline:active {
+  /* Micro-interacción táctil al presionar el botón */
+  transform: scale(0.98);
+}
+
+/* Indicador de foco por teclado (:focus-visible) para accesibilidad */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   4. FORMULARIOS Y VALIDACIÓN CSS
+   Layout de campos y mensajes de error reactivos sin JavaScript.
+   ========================================================================== */
+.inline-form,
+.stacked-form {
+  /* En móvil los campos y botones se apilan en columna */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.input-group {
+  /* Agrupa el input y su mensaje de error asociado */
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: var(--color-muted);
+}
+
+.error-message {
+  /* Oculto por defecto hasta que el campo muestre error */
+  display: none;
+  color: var(--color-error);
+  font-size: 0.85rem;
+  padding-left: 1rem;
+}
+
+/* Resalta el borde si el correo es inválido y el usuario ya empezó a escribir */
+.form-input:invalid:not(:placeholder-shown) {
+  border-color: var(--color-error);
+}
+
+/* Muestra el mensaje hermano (.error-message) cuando el input anterior es inválido */
+.form-input:invalid:not(:placeholder-shown) + .error-message {
+  display: block;
+}
+
+/* ==========================================================================
+   5. ENCABEZADO Y MENÚ MÓVIL SIN JAVASCRIPT
+   Cabecera pegajosa y menú desplegable nativo con <details> y <summary>.
+   ========================================================================== */
+.site-header {
+  /* Mantiene la barra visible arriba al hacer scroll */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 32, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1rem 0;
+}
+
+.header-container {
+  /* Distribuye el logo a la izquierda y el menú a la derecha */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.brand-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.brand-accent {
+  color: var(--color-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.desktop-nav {
+  /* Oculto en móvil; se activa en pantallas de escritorio (1024px+) */
+  display: none;
+}
+
+.mobile-menu {
+  /* Sirve de referencia para posicionar el menú flotante .mobile-nav */
+  position: relative;
+}
+
+.menu-toggle {
+  /* Botón disparador del <details> con área táctil cómoda */
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.menu-toggle::-webkit-details-marker {
+  /* Oculta el triángulo por defecto de <summary> en navegadores WebKit */
+  display: none;
+}
+
+.mobile-nav {
+  /* Menú flotante desplegado debajo del botón hamburguesa */
+  position: absolute;
+  right: 0;
+  top: 3.5rem;
+  width: 220px;
+  background-color: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-card);
+  padding: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   6. SECCIÓN HERO (CON GRADIENTES PUROS EN CSS)
+   Portada con fondo decorativo construido solo con gradientes CSS.
+   ========================================================================== */
+.hero-section {
+  padding: 5rem 0;
+  /* Combina un resplandor radial ámbar con un patrón diagonal repetitivo */
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(255, 179, 71, 0.16), transparent 50%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
+
+.hero-content {
+  /* Limita el ancho del bloque principal de portada para facilitar la lectura */
+  max-width: 720px;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+  color: var(--color-muted);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   7. NOSOTROS
+   Disposición de texto informativo y fotografía del espacio.
+   ========================================================================== */
+.about-grid {
+  /* Una columna en móvil; pasa a dos columnas en tablet/escritorio */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent);
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.text-link:hover {
+  opacity: 0.8;
+}
+
+.about-image {
+  border-radius: var(--radius-card);
+  width: 100%;
+  /* Recorta proporcionalmente si la imagen no coincide exacto con su contenedor */
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   8. ESPACIOS Y PRECIOS (TARJETAS EN GRID)
+   Estructura de rejilla y estilos compartidos para tarjetas de planes y espacios.
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.info-card,
+.pricing-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 2rem;
+  

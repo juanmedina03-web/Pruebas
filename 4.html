@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<!-- Declara HTML5 estándar para que el navegador interprete el documento en modo estándar -->
+<html lang="es">
+<!-- Define el idioma principal en español para accesibilidad y motores de búsqueda -->
+<head>
+  <!-- Codificación UTF-8 y escalado adaptable en pantallas móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelCraft | Diseño Digital Creativo, Branding y Desarrollo</title>
+  <meta name="description" content="Agencia creativa PixelCraft: diseño digital, branding, desarrollo web y móvil, métricas, testimonios y contacto.">
+  <!-- Carga la tipografía Poppins desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Conecta este archivo HTML con su hoja de estilos externa -->
+  <link rel="stylesheet" href="css/4.css">
+</head>
+<body>
+  <!-- <header> representa la cabecera principal; id="home" permite volver al inicio -->
+  <header class="site-header" id="home">
+    <div class="container header-bar">
+      <!-- Enlace de marca con el logo e identidad de PixelCraft -->
+      <a href="#home" class="brand-logo">
+        <!-- aria-hidden="true" oculta el ícono decorativo a lectores de pantalla -->
+        <span class="brand-icon" aria-hidden="true">❖</span>
+        <span class="brand-text">PixelCraft</span>
+      </a>
+
+      <!-- <nav> marca la navegación principal; aria-label describe el menú -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Inicio</a></li>
+          <li><a href="#services" class="nav-link">Servicios</a></li>
+          <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+          <li><a href="#testimonials" class="nav-link">Blog</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botón de acción rápida hacia la sección de contacto -->
+      <a href="#contact" class="btn btn-primary btn-sm">Contáctanos</a>
+    </div>
+  </header>
+
+  <!-- <main> agrupa el contenido principal y único de la página (maquetado con Grid en CSS) -->
+  <main class="page-main">
+    <!-- <section> representa el Hero principal y se vincula a su título con aria-labelledby -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <!-- Un solo <h1> en todo el sitio para establecer la jerarquía principal -->
+          <h1 id="hero-title" class="hero-title">
+            Potencia tu <span class="text-accent">Negocio</span> con Diseño Digital Creativo
+          </h1>
+          <p class="hero-subtitle">
+            Estrategia, diseño y desarrollo para llevar tu marca al siguiente nivel
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Nuestros Servicios →</a>
+            <a href="#portfolio" class="btn btn-outline">Ver Portfolio</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <!-- <img> lleva alt descriptivo y dimensiones para estabilidad visual -->
+          <img
+            src="assets/img/hero-studio.jpg"
+            alt="Estudio creativo de PixelCraft con escritorios, monitores y luz natural"
+            class="hero-image"
+            width="960"
+            height="640"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de métricas: presenta indicadores clave de la agencia -->
+    <section class="metrics-section" aria-labelledby="metrics-title">
+      <div class="container">
+        <!-- <h2> continúa la jerarquía de encabezados después del <h1> -->
+        <h2 id="metrics-title" class="visually-hidden">Métricas de PixelCraft</h2>
+
+        <div class="metrics-grid">
+          <!-- Cada <article> representa una tarjeta de métrica independiente -->
+          <article class="metric-card">
+            <span class="metric-icon" aria-hidden="true">💼</span>
+            <p class="metric-number">+350</p>
+            <!-- <h3> ordena el título de la tarjeta bajo el <h2> de la sección -->
+            <h3 class="metric-label">Proyectos Completados</h3>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-icon" aria-hidden="true">👥</span>
+            <p class="metric-number">+120</p>
+            <h3 class="metric-label">Clientes Satisfechos</h3>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-icon" aria-hidden="true">🏅</span>
+            <p class="metric-number">8</p>
+            <h3 class="metric-label">Años de Experiencia</h3>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-icon" aria-hidden="true">📈</span>
+            <p class="metric-number">95%</p>
+            <h3 class="metric-label">Tasa de Éxito</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de servicios / portafolio: id="services" permite saltar desde el menú -->
+    <section class="services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title" class="section-title">Nuestros Servicios</h2>
+
+        <!-- Rejilla principal de servicios/portafolio (CSS Grid) -->
+        <div class="cards-grid">
+          <!-- Cada <article> es una tarjeta autocontenida de servicio/caso -->
+          <article class="service-card">
+            <div class="card-media">
+              <!-- loading="lazy" aplaza la carga de imágenes fuera de la vista inicial -->
+              <img
+                src="assets/img/service-web.jpg"
+                alt="Espacio de trabajo con estaciones de diseño web"
+                class="card-image"
+                width="600"
+                height="360"
+                loading="lazy"
+              >
+              <span class="card-corner-icon" aria-hidden="true">💻</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">TechNova Solutions</h3>
+              <p class="card-category card-category-cyan">Diseño Web</p>
+              <p class="card-text">
+                Creamos sitios web modernos, responsivos y optimizados para tu negocio.
+              </p>
+              <div class="card-footer-row">
+                <a href="#portfolio" class="btn btn-pill btn-pill-cyan">Ver Más →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="card-media">
+              <img
+                src="assets/img/service-app.jpg"
+                alt="Teléfono móvil mostrando aplicación de EcoLife sobre fondo verde"
+                class="card-image"
+                width="600"
+                height="360"
+                loading="lazy"
+              >
+              <span class="card-corner-icon" aria-hidden="true">📱</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">EcoLife</h3>
+              <p class="card-category card-category-green">Mobile App</p>
+              <p class="card-text">
+                Desarrollamos aplicaciones móviles innovadoras y centradas en el usuario.
+              </p>
+              <div class="card-footer-row">
+                <a href="#portfolio" class="btn btn-pill btn-pill-green">Ver Más →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="card-media">
+              <img
+                src="assets/img/service-marketing.jpg"
+                alt="Especialista explicando estrategia de marketing en pizarra"
+                class="card-image"
+                width="600"
+                height="360"
+                loading="lazy"
+              >
+              <span class="card-corner-icon" aria-hidden="true">📊</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Astra Marketing</h3>
+              <p class="card-category card-category-coral">Marketing Digital</p>
+              <p class="card-text">
+                Estrategias de marketing digital que impulsan tu marca hacia el éxito.
+              </p>
+              <div class="card-footer-row">
+                <a href="#portfolio" class="btn btn-pill btn-pill-coral">Ver Más →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="card-media">
+              <img
+                src="assets/img/service-branding.jpg"
+                alt="Diseñador trabajando en identidad visual frente a su portátil"
+                class="card-image"
+                width="600"
+                height="360"
+                loading="lazy"
+              >
+              <span class="card-corner-icon" aria-hidden="true">🎨</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Aurora Studio</h3>
+              <p class="card-category card-category-pink">Branding &amp; Identidad</p>
+              <p class="card-text">
+                Creamos identidades visuales únicas que conectan con tu audiencia.
+              </p>
+              <div class="card-footer-row">
+                <a href="#portfolio" class="btn btn-pill btn-pill-pink">Ver Más →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-cta-center">
+          <a href="#portfolio" class="btn btn-outline">Ver Portfolio Completo →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de proyectos destacados: id="portfolio" -->
+    <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <h2 id="portfolio-title" class="section-title">Proyectos Destacados</h2>
+
+        <div class="featured-grid">
+          <!-- Cada <article> es un proyecto destacado independiente -->
+          <article class="featured-card">
+            <h3 class="card-title">Plataforma Web TechNova</h3>
+            <p class="card-category card-category-cyan">Diseño Web &amp; UI</p>
+            <p class="card-text">
+              Arquitectura visual, componentes reutilizables y maquetación responsive enfocada en conversión.
+            </p>
+            <div class="card-footer-row">
+              <a href="#contact" class="card-link">Solicitar caso →</a>
+            </div>
+          </article>
+
+          <article class="featured-card">
+            <h3 class="card-title">App Móvil EcoLife</h3>
+            <p class="card-category card-category-green">Producto Digital</p>
+            <p class="card-text">
+              Flujos de navegación claros, sistema de diseño accesible y experiencia móvil fluida.
+            </p>
+            <div class="card-footer-row">
+              <a href="#contact" class="card-link">Solicitar caso →</a>
+            </div>
+          </article>
+
+          <article class="featured-card">
+            <h3 class="card-title">Identidad Integral Aurora</h3>
+            <p class="card-category card-category-pink">Branding</p>
+            <p class="card-text">
+              Guía de estilo, paleta cromática, tipografía y piezas digitales coherentes en todos los canales.
+            </p>
+            <div class="card-footer-row">
+              <a href="#contact" class="card-link">Solicitar caso →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de testimonios: usa <blockquote> para la cita y <figcaption> para la autoría -->
+    <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 id="testimonials-title" class="visually-hidden">Testimonios de clientes</h2>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <span class="quote-mark" aria-hidden="true">“”</span>
+            <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote class="testimonial-quote">
+              Increíble trabajo en nuestro sitio web. El equipo entendió nuestra visión y la hizo realidad.
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <img
+                src="assets/img/avatar-laura.jpg"
+                alt="Retrato de Laura Méndez"
+                class="avatar-img"
+                width="44"
+                height="44"
+                loading="lazy"
+              >
+              <span class="author-meta">
+                <strong class="author-name">Laura Méndez</strong>
+                <span class="author-role">Tech&amp;Play, Empresa</span>
+              </span>
+            </figcaption>
+          </article>
+
+          <article class="testimonial-card">
+            <span class="quote-mark" aria-hidden="true">“”</span>
+            <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote class="testimonial-quote">
+              El diseño de nuestra app móvil superó todas nuestras expectativas. Altamente recomendados.
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <img
+                src="assets/img/avatar-javier.jpg"
+                alt="Retrato de Javier Rodríguez"
+                class="avatar-img"
+                width="44"
+                height="44"
+                loading="lazy"
+              >
+              <span class="author-meta">
+                <strong class="author-name">Javier Rodríguez</strong>
+                <span class="author-role">CEO, InnovateTech</span>
+              </span>
+            </figcaption>
+          </article>
+
+          <article class="testimonial-card">
+            <span class="quote-mark" aria-hidden="true">“”</span>
+            <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <blockquote class="testimonial-quote">
+              Excelente trabajo en nuestra estrategia de marketing digital. Los resultados hablan por sí solos.
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <img
+                src="assets/img/avatar-andrea.jpg"
+                alt="Retrato de Andrea López"
+                class="avatar-img"
+                width="44"
+                height="44"
+                loading="lazy"
+              >
+              <span class="author-meta">
+                <strong class="author-name">Andrea López</strong>
+                <span class="author-role">Directora Creativa</span>
+              </span>
+            </figcaption>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de contacto con formulario: id="contact" -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <h2 id="contact-title" class="section-title">Contáctanos</h2>
+          <p class="contact-lead">
+            ¿Tienes un proyecto en mente? Nos encantaría escucharte y ayudarte a hacerlo realidad.
+          </p>
+
+          <!-- Lista semántica para datos de contacto -->
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📞</span>
+              <span class="contact-details">
+                <span class="contact-label">Teléfono</span>
+                <strong class="contact-value">+34 600 123 456</strong>
+              </span>
+            </li>
+
+            <li class="contact-item">
+              <span class="contact-icon" aria-hidden="true">✉</span>
+              <span class="contact-details">
+                <span class="contact-label">Email</span>
+                <strong class="contact-value">info@pixelcraft.com</strong>
+              </span>
+            </li>
+
+            <li class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <span class="contact-details">
+                <span class="contact-label">Dirección</span>
+                <strong class="contact-value">Calle Creativa 123, Ciudad, País</strong>
+              </span>
+            </li>
+          </ul>
+
+          <div class="social-block">
+            <p class="social-title">Síguenos en redes sociales</p>
+            <div class="social-links" aria-label="Redes sociales de PixelCraft">
+              <a href="#home" class="social-link" aria-label="Facebook">f</a>
+              <a href="#home" class="social-link" aria-label="Twitter">𝕏</a>
+              <a href="#home" class="social-link" aria-label="Instagram">◎</a>
+              <a href="#home" class="social-link" aria-label="LinkedIn">in</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3 class="form-card-title">Envíanos un mensaje</h3>
+          <!-- <form> agrupa los campos; cada <label> se conecta al campo mediante for="id" -->
+          <form class="contact-form" action="#contact" method="post">
+            <div class="form-field">
+              <label for="contact-name" class="field-label">Nombre</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                class="form-control"
+                placeholder="Tu nombre"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email" class="field-label">Email</label>
+              <!-- type="email" solicita formato de correo válido -->
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                class="form-control"
+                placeholder="tu@email.com"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message" class="field-label">Mensaje</label>
+              <!-- <textarea> se usa para textos largos de varias líneas -->
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                class="form-control form-textarea"
+                placeholder="Cuéntanos sobre tu proyecto..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- type="submit" envía el formulario -->
+            <button type="submit" class="btn btn-gradient btn-full">Enviar Mensaje ➤</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer> es el landmark de pie de página con información corporativa -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="brand-logo">
+          <span class="brand-icon" aria-hidden="true">❖</span>
+          <span class="brand-text">PixelCraft</span>
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-copy">© 2026 PixelCraft. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
